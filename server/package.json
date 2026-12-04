@@ -33,7 +33,7 @@
 		"mysql": "^2.18.1",
 		"mysql2": "^2.3.3-rc.0",
 		"node-record-lpcm16": "^1.0.1",
-		"openai": "^3.0.1",
+		"openai": "^4.0.0",
 		"passport": "^0.6.0",
 		"socket.io": "^4.5.2",
 		"url": "^0.11.0",
