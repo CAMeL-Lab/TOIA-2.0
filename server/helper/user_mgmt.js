@@ -1,11 +1,10 @@
 const connection = require("../configs/db-connection");
 const logger = require("../logger");
-const { Configuration, OpenAIApi } = require("openai");
+const { OpenAI } = require("openai");
 const fs = require("fs");
-const configuration = new Configuration({
+const openai = new OpenAI({
 	apiKey: process.env.OPENAI_API_KEY,
 });
-const openai = new OpenAIApi(configuration);
 
 const QuestionTypes = [
 	"filler",
@@ -602,12 +601,12 @@ const getExactMatchVideo = (stream_id, question) => {
 
 const getEmbeddings = async (question, answer) => {
 	try {
-		const embeddings = await openai.createEmbedding({
+		const embeddings = await openai.embeddings.create({
 			model: "text-search-ada-doc-001",
 			input: "Question: " + question + "; Answer: " + answer,
 		});
 
-		return embeddings.data.data[0].embedding;
+		return embeddings.data[0].embedding;
 	} catch (e) {
 		console.error(e);
 	}
